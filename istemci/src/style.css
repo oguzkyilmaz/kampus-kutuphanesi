@@ -1,0 +1,558 @@
+/* Düz CSS: renkler değişkenlerde, yerleşim Flexbox + Grid. */
+:root {
+  --zemin: #f6f4ef;
+  --kart: #ffffff;
+  --metin: #1f2328;
+  --soluk: #5f6670;
+  --cizgi: #e2ded4;
+  --ana: #1d5c63;
+  --ana-koyu: #134349;
+  --ana-acik: #e3f0ef;
+  --uyari: #b3261e;
+  --uyari-acik: #fdecea;
+  --basari: #1e6b3a;
+  --basari-acik: #e6f4ea;
+  --sari: #8a5a00;
+  --sari-acik: #fff4d6;
+  --yaricap: 10px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--metin);
+  background: var(--zemin);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--ana);
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+/* ---------- Üst bar ---------- */
+.ust-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.5rem;
+  background: var(--ana-koyu);
+  color: #fff;
+}
+
+.ust-bar a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.ust-bar nav {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+}
+
+.ust-bar nav a,
+.oturum > a {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  opacity: 0.85;
+}
+
+.ust-bar nav a.active,
+.ust-bar nav a:hover,
+.oturum > a:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.oturum {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kullanici-adi {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.kullanici-adi small {
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.oturum .dugme-link {
+  background: #fff;
+  color: var(--ana-koyu);
+  opacity: 1;
+}
+
+.oturum .ikincil {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Ana içerik ---------- */
+.icerik {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.bolum.dar {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.kart {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.kart-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.kart-baslik h2 {
+  margin: 0;
+}
+
+.iki-sutun {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.iki-sutun .kart {
+  margin-bottom: 0;
+}
+
+.iki-sutun + .kart {
+  margin-top: 1.25rem;
+}
+
+/* ---------- Düğmeler ve formlar ---------- */
+button,
+.dugme-link {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--ana);
+  background: var(--ana);
+  color: #fff;
+  font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+  background: var(--ana-koyu);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.ikincil {
+  background: transparent;
+  color: var(--ana);
+}
+
+button.ikincil:hover:not(:disabled) {
+  background: var(--ana-acik);
+}
+
+button.tehlike {
+  background: transparent;
+  color: var(--uyari);
+  border-color: var(--uyari);
+  margin-top: 1rem;
+}
+
+button.tehlike:hover {
+  background: var(--uyari-acik);
+}
+
+button.kucuk {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+:focus-visible {
+  outline: 3px solid #f2a541;
+  outline-offset: 2px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.form label,
+.kategori-secici {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #c9c4b8;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 400;
+}
+
+.izgara-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+}
+
+.satir-form {
+  flex-direction: row;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.form-hata {
+  color: var(--uyari);
+  background: var(--uyari-acik);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+}
+
+.form-basari {
+  color: var(--basari);
+  background: var(--basari-acik);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+}
+
+.anahtar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.gorunmez {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- Katalog ---------- */
+.suzgecler {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.arama {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 260px;
+}
+
+.arama input {
+  flex: 1;
+}
+
+.kitap-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.kitap-karti {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--yaricap);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.kitap-karti h2 {
+  font-size: 1.05rem;
+  margin: 0.25rem 0 0;
+}
+
+.kitap-karti h2 a {
+  color: var(--metin);
+  text-decoration: none;
+}
+
+.kitap-karti h2 a:hover {
+  color: var(--ana);
+  text-decoration: underline;
+}
+
+.yazar {
+  color: var(--soluk);
+  margin: 0;
+}
+
+.etiket {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ana-koyu);
+  background: var(--ana-acik);
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
+.musaitlik {
+  margin: auto 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.musaitlik.musait {
+  color: var(--basari);
+}
+
+.musaitlik.yok {
+  color: var(--sari);
+}
+
+.sayfalama {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Kitap detayı ---------- */
+.geri-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.kitap-baslik {
+  margin-bottom: 1.25rem;
+}
+
+.kitap-baslik h1 {
+  margin: 0.4rem 0 0.25rem;
+}
+
+.ipucu {
+  color: var(--soluk);
+}
+
+/* ---------- Tablolar ve rozetler ---------- */
+.tablo {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.tablo th,
+.tablo td {
+  text-align: left;
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.tablo th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--soluk);
+}
+
+.tablo tr.gecikmis {
+  background: var(--uyari-acik);
+}
+
+.tablo tr.gecikmis td:first-child {
+  box-shadow: inset 4px 0 0 var(--uyari);
+}
+
+.rozet {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  margin-left: 0.25rem;
+}
+
+.rozet-rafta,
+.rozet-rez-hazir {
+  color: var(--basari);
+  background: var(--basari-acik);
+}
+
+.rozet-oduncte,
+.rozet-rez-bekliyor {
+  color: var(--sari);
+  background: var(--sari-acik);
+}
+
+.rozet-kayip,
+.rozet-gecikmis {
+  color: var(--uyari);
+  background: var(--uyari-acik);
+}
+
+.rozet-rez-iptal,
+.rozet-rez-tamamlandi {
+  color: var(--soluk);
+  background: #eeece6;
+}
+
+.liste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.liste li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.liste li small {
+  color: var(--soluk);
+}
+
+.liste li button {
+  margin-left: auto;
+}
+
+/* ---------- Durumlar ---------- */
+.durum {
+  padding: 1rem;
+  border-radius: var(--yaricap);
+}
+
+.durum-yukleniyor {
+  color: var(--soluk);
+}
+
+.durum-hata {
+  color: var(--uyari);
+  background: var(--uyari-acik);
+}
+
+.durum-bos {
+  color: var(--soluk);
+  background: #eeece6;
+  text-align: center;
+}
+
+/* ---------- Bildirimler ---------- */
+.bildirimler {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 360px;
+  z-index: 10;
+}
+
+.bildirim {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  background: var(--basari);
+  color: #fff;
+  padding: 0.85rem 1rem;
+  border-radius: var(--yaricap);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.bildirim a {
+  color: #fff;
+}
+
+.bildirim button {
+  background: transparent;
+  border: none;
+  padding: 0 0.25rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* ---------- Dar ekran ---------- */
+@media (max-width: 640px) {
+  .ust-bar {
+    gap: 0.75rem;
+  }
+  .ust-bar nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .icerik {
+    padding: 1rem;
+  }
+  .tablo th,
+  .tablo td {
+    padding-inline: 0.35rem;
+  }
+}
+
+/* Geniş tablo sayfayı değil kendi kartını kaydırır. */
+.kart {
+  min-width: 0;
+  overflow-x: auto;
+}
